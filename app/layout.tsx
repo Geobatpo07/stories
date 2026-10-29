@@ -51,6 +51,20 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Geo's Stories — Research Laboratory",
+              url: siteUrl,
+              description:
+                "A living digital research laboratory where programs become projects, stories, and scientific artifacts.",
+              inLanguage: "en",
+            }),
+          }}
+        />
         <SiteShell searchRecords={searchRecords}>{children}</SiteShell>
         <Analytics />
       </body>

@@ -56,17 +56,35 @@ export function SiteShell({
       <footer className="site-footer">
         <div className="shell footer-inner">
           <p>Geo&apos;s Stories is the public memory of an evolving research practice.</p>
-          <p>
-            <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a>{" "}
-            <Link
-              href="/studio"
-              className="footer-studio-link"
-              aria-label="Studio access"
-              title="Studio"
-            >
-              ●
-            </Link>
-          </p>
+          <nav aria-label="Footer">
+            <ul className="footer-links">
+              <li>
+                <Link href={"/legal-notice" as Route}>Legal notice</Link>
+              </li>
+              <li>
+                <Link href={"/privacy" as Route}>Privacy policy</Link>
+              </li>
+              <li>
+                <a href="mailto:geovanylaguerre@proton.me">Contact</a>
+              </li>
+              <li>
+                <a href="/rss.xml">RSS</a>
+              </li>
+              <li>
+                <a href="/sitemap.xml">Sitemap</a>
+              </li>
+              <li>
+                <Link
+                  href="/studio"
+                  className="footer-studio-link"
+                  aria-label="Studio access"
+                  title="Studio"
+                >
+                  ●
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
       </footer>
     </>
