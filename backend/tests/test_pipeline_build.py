@@ -81,7 +81,11 @@ def test_a_failed_rebuild_leaves_the_previous_artifact_untouched(tmp_path: Path)
 def _cli(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, "-m", "pipeline.cli", *args],
-        cwd=BACKEND, capture_output=True, text=True, encoding="utf-8", check=False,
+        cwd=BACKEND,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
     )
 
 

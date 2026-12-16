@@ -151,10 +151,7 @@ def _friendly_issues(error: ValidationError) -> list[JsonObject]:
         elif kind == "literal_error" and isinstance(item.get("input"), str):
             messages = [_ENUM_TEXT]
         else:
-            messages = [
-                re.sub(r"^String", "This value", i.message)
-                for i in _issues_for(item)
-            ]
+            messages = [re.sub(r"^String", "This value", i.message) for i in _issues_for(item)]
         issues.extend({"field": field, "message": message} for message in messages)
     return issues
 

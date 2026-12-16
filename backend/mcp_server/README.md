@@ -51,6 +51,32 @@ Claude Desktop (`claude_desktop_config.json`) takes the same `mcpServers` entry;
 path for `--directory`. MCP clients pass only the variables listed in `env` (plus a few safe
 system ones), so list every secret there. Do not commit a file containing them.
 
+## Remote access (OAuth 2.1)
+
+`/mcp` on the deployed API is the same server over Streamable HTTP, for claude.ai and Claude
+Desktop custom connectors (Settings > Connectors > Add custom connector). It is mounted only when
+configured, and every request is checked before any MCP message is read.
+
+| Variable                                                       | Purpose                                                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `MCP_PUBLIC_URL`                                               | public origin of the API (the OAuth issuer); turns OAuth on                    |
+| `MCP_OAUTH_CLIENT_ID`, `MCP_OAUTH_CLIENT_SECRET` (>= 32 chars) | the one pre-registered client; enter both in the connector's advanced settings |
+| `MCP_OAUTH_SIGNING_KEY` (>= 32 chars)                          | signs access tokens and sign-in requests                                       |
+| `MCP_OAUTH_REDIRECT_URIS` (optional)                           | comma list; defaults to claude.ai / claude.com `/api/mcp/auth_callback`        |
+| `MCP_REMOTE_TOKEN` (temporary)                                 | legacy `x-token` fallback; delete once OAuth works in production               |
+
+How it behaves (`oauth.py`, `oauth_pages.py`):
+
+- The admin signs in on a small page served by the API (same password and attempt limiter as the
+  Studio) and approves the connection. Scope: `studio:admin` (read and publish).
+- No dynamic client registration: nothing anonymous is ever written to Supabase.
+- Access tokens are signed, stateless and last 15 minutes (no database read per MCP call, but no
+  early revocation either). Refresh tokens rotate, last 30 days, are stored hashed, and stop
+  working when the admin password changes. Only one connection is live: a new sign-in ends the
+  previous refresh token.
+- Authorization codes are single use and last 60 seconds. Expired rows are purged when a new one
+  is written; there is no background task.
+
 ## Tools
 
 | Tool               | Does                                             | Equivalent route                          |

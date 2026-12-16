@@ -64,11 +64,26 @@ services:
         value: Geobatpo07/stories
       - key: GITHUB_PUBLISH_BRANCH
         value: main
-      # Mounts the Studio MCP tools over Streamable HTTP at /mcp (backend/mcp_server/http.py),
-      # gated by this one shared secret (checked via the x-token header — not something more
+      # Mounts the Studio MCP tools over Streamable HTTP at /mcp (backend/mcp_server/http.py).
+      # Access is OAuth 2.1 (the four MCP_PUBLIC_URL / MCP_OAUTH_* variables below), and/or
+      # this one shared secret. The shared secret is the TEMPORARY fallback: remove this
+      # variable once the OAuth connection is validated in production. (Checked via the x-token header — not something more
       # descriptive like x-mcp-token, because claude.ai's custom connector UI only sends
       # request header names Anthropic has pre-approved, and x-token is one of those; see
       # backend/mcp_server/http.py). Leave unset to keep /mcp unmounted entirely.
       # Generate with: openssl rand -hex 32
       - key: MCP_REMOTE_TOKEN
+        sync: false
+      # OAuth 2.1 for /mcp (backend/mcp_server/oauth.py). Setting MCP_PUBLIC_URL turns it on and
+      # makes the other three REQUIRED (the service refuses to start otherwise; secrets >= 32
+      # chars). MCP_PUBLIC_URL is this service's public origin, e.g. https://<service>.onrender.com
+      # (or a custom domain), no trailing slash. Generate secrets with: openssl rand -hex 32
+      # Paste MCP_OAUTH_CLIENT_ID / _SECRET into the connector's advanced settings in claude.ai.
+      - key: MCP_PUBLIC_URL
+        sync: false
+      - key: MCP_OAUTH_CLIENT_ID
+        sync: false
+      - key: MCP_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: MCP_OAUTH_SIGNING_KEY
         sync: false

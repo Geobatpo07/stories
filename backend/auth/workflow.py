@@ -42,14 +42,17 @@ class AuthWorkflow:
         # e.g. `${NEXT_PUBLIC_SITE_URL}/studio/reset-password`; `?token=` is appended.
         self._reset_url_base = reset_url_base
 
-    async def login(self, email: str, password: str) -> LoginResult:
+    async def verify_credentials(self, email: str, password: str) -> bool:
+        """The password check alone, with no session created (used by the MCP OAuth sign-in)."""
         credential = await self._credentials.get()
         if credential is None or credential.email != email:
             # Hash a decoy so an unknown email takes roughly as long as a wrong password.
             await hash_password(password)
-            return LoginResult(success=False)
-        valid = await verify_password(password, credential.passwordSalt, credential.passwordHash)
-        if not valid:
+            return False
+        return await verify_password(password, credential.passwordSalt, credential.passwordHash)
+
+    async def login(self, email: str, password: str) -> LoginResult:
+        if not await self.verify_credentials(email, password):
             return LoginResult(success=False)
 
         token = generate_token()

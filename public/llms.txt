@@ -1,0 +1,19 @@
+# Geo's Stories — Research Laboratory
+
+> A living digital research laboratory: research programs become projects, stories (articles) and scientific artifacts. Public, read-only, written by a single independent author. Content is mostly in English.
+
+## Main pages
+- [Laboratory overview](https://stories.geovanylaguerre.net/laboratory): the research record and timeline
+- [Programs](https://stories.geovanylaguerre.net/programs): long-running research programs
+- [Projects](https://stories.geovanylaguerre.net/projects): projects within programs
+- [Stories](https://stories.geovanylaguerre.net/stories): articles and notes
+- [Artifacts](https://stories.geovanylaguerre.net/artifacts): datasets, publications and other research outputs
+- [RSS feed](https://stories.geovanylaguerre.net/rss.xml)
+- [Sitemap](https://stories.geovanylaguerre.net/sitemap.xml)
+
+## Legal
+- [Legal notice](https://stories.geovanylaguerre.net/legal-notice)
+- [Privacy policy](https://stories.geovanylaguerre.net/privacy)
+
+## Usage
+Quoting and citing with a link to the source page is welcome. Please do not use the content to train models.

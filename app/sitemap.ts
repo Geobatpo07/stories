@@ -13,6 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/projects",
     "/stories",
     "/artifacts",
+    "/legal-notice",
+    "/privacy",
   ];
   return [
     ...staticRoutes.map((path) => ({

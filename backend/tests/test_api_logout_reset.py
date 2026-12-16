@@ -123,7 +123,7 @@ def test_reset_request_defaults_the_link_base_to_localhost_3000() -> None:
     assert "http://localhost:3000/studio/reset-password?token=" in h.fakes.sent_emails[0].text
 
 
-def test_reset_request_for_an_unknown_email_answers_the_same_200_with_no_token_and_no_email() -> None:  # noqa: E501
+def test_reset_request_for_an_unknown_email_answers_the_same_200_with_no_token_and_no_email() -> None:  # noqa: E501  # fmt: skip
     h = make_harness()
     response = h.post(RESET, {"email": "stranger@stories.test"})
     assert response.status_code == 200
@@ -163,7 +163,7 @@ def test_reset_request_does_not_touch_existing_sessions_or_the_credential() -> N
     assert after == before
 
 
-def test_reset_request_when_the_email_provider_fails_the_error_escapes_and_the_token_is_stored() -> None:  # noqa: E501
+def test_reset_request_when_the_email_provider_fails_the_error_escapes_and_the_token_is_stored() -> None:  # noqa: E501  # fmt: skip
     h = make_harness()
     h.fakes.email_failure = RuntimeError("Resend rejected the email (403): domain not verified")
     with pytest.raises(RuntimeError, match="domain not verified"):

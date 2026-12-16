@@ -266,7 +266,7 @@ def test_post_writes_only_into_the_knowledge_namespace_and_never_touches_auth_ro
     assert h.fakes.rows_of("auth") == auth_before
 
 
-def test_post_strips_unknown_top_level_keys_and_does_not_validate_the_fields_beyond_the_record() -> None:  # noqa: E501
+def test_post_strips_unknown_top_level_keys_and_does_not_validate_the_fields_beyond_the_record() -> None:  # noqa: E501  # fmt: skip
     h = signed_in()
     response = post(h, {**draft(), "extra": 1})
     assert response.status_code == 200
@@ -476,7 +476,7 @@ def test_publish_refuses_a_recorded_publication_path_that_leaves_the_project_roo
     assert h.fakes.published == [] and revalidated == []
 
 
-def test_publish_validates_relationships_against_published_drafts_with_the_generic_message() -> None:  # noqa: E501
+def test_publish_validates_relationships_against_published_drafts_with_the_generic_message() -> None:  # noqa: E501  # fmt: skip
     # TS quirk kept: its friendly-message regex never matches the Kernel's real error text.
     h, _ = publishing_harness()
     fields = {

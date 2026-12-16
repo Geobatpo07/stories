@@ -20,33 +20,45 @@ from .types import EntityRegistration, RelationshipFieldSpec
 
 REGISTRATIONS: tuple[EntityRegistration, ...] = (
     EntityRegistration(
-        "program", "content/programs", ProgramFrontmatter,
+        "program",
+        "content/programs",
+        ProgramFrontmatter,
         (RelationshipFieldSpec("relatedQuestionSlugs", "many", "question"),),
     ),
     EntityRegistration(
-        "question", "content/questions", QuestionFrontmatter,
+        "question",
+        "content/questions",
+        QuestionFrontmatter,
         (RelationshipFieldSpec("programSlug", "one", "program"),),
     ),
     EntityRegistration(
-        "hypothesis", "content/hypotheses", HypothesisFrontmatter,
+        "hypothesis",
+        "content/hypotheses",
+        HypothesisFrontmatter,
         (RelationshipFieldSpec("questionSlug", "one", "question"),),
     ),
     EntityRegistration(
-        "experiment", "content/experiments", ExperimentFrontmatter,
+        "experiment",
+        "content/experiments",
+        ExperimentFrontmatter,
         (
             RelationshipFieldSpec("questionSlug", "one", "question"),
             RelationshipFieldSpec("hypothesisSlug", "one", "hypothesis"),
         ),
     ),
     EntityRegistration(
-        "note", "content/notes", KnowledgeFrontmatter,
+        "note",
+        "content/notes",
+        KnowledgeFrontmatter,
         (RelationshipFieldSpec("programSlug", "one", "program"),),
     ),
     EntityRegistration("software", "content/software", SoftwareFrontmatter),
     EntityRegistration("publication", "content/publications", PublicationFrontmatter),
     EntityRegistration("dataset", "content/datasets", DatasetFrontmatter),
     EntityRegistration(
-        "presentation", "content/presentations", PresentationFrontmatter,
+        "presentation",
+        "content/presentations",
+        PresentationFrontmatter,
         (
             RelationshipFieldSpec("programSlug", "one", "program"),
             RelationshipFieldSpec("questionSlug", "one", "question"),

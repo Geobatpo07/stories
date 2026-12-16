@@ -28,13 +28,21 @@ def snapshot(root: Path) -> dict[str, Any]:
     try:
         return {"outcome": "ok", "entities": [e.to_dict() for e in load_all(root)]}
     except KnowledgeValidationError as e:
-        error = {"name": "KnowledgeValidationError", "filePath": e.file_path,
-                 "issues": [i.to_dict() for i in e.issues]}
+        error = {
+            "name": "KnowledgeValidationError",
+            "filePath": e.file_path,
+            "issues": [i.to_dict() for i in e.issues],
+        }
     except KnowledgeParseError as e:
         error = {"name": "KnowledgeParseError", "filePath": e.file_path}
     except KnowledgeRelationshipError as e:
-        error = {"name": "KnowledgeRelationshipError", "sourceId": e.source_id, "field": e.field,
-                 "danglingTargetId": e.dangling_target_id, "message": str(e)}
+        error = {
+            "name": "KnowledgeRelationshipError",
+            "sourceId": e.source_id,
+            "field": e.field,
+            "danglingTargetId": e.dangling_target_id,
+            "message": str(e),
+        }
     return {"outcome": "error", "error": error}
 
 
