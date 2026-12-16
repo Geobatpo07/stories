@@ -1276,6 +1276,27 @@ cannot be removed before an earlier one it depends on:**
    (c) `vercel.json`'s `buildCommand` default has been flipped to
    `STORIES_BUILD_PRODUCER=python`; (d) it has run as the production default for an
    observation period with no incident, not merely passed its own tests on day one.
+
+   **2026-12-16 — (d) failed, criterion (c) reverted.** Vercel's build image ships only
+   Python 3.15 in `uv`'s managed interpreter store, with Python downloads disabled at the
+   platform level (`uv sync` cannot fetch any other version there, unlike Render — see
+   `render.yaml`'s `PYTHON_VERSION`, which creates its own 3.12 venv before `uv` ever runs).
+   `backend/pyproject.toml`'s `ladybug` pin was bumped 0.21.2 → 0.23.1 to get a cp315 wheel
+   (clean fix, no known risk — see that dependency's comment). `duckdb==1.5.2` has no cp315
+   wheel, and checking PyPI's full release history, **no stable `duckdb` release ever has**
+   (cp315 only exists in unpublished `.dev` builds as of this date); without a wheel, `uv`
+   falls back to compiling DuckDB from source, which is both too slow for a build step and,
+   on Vercel's container specifically, failed outright (`make clean` error inside
+   `ladybug`'s own sdist build, separately from the DuckDB compile). `duckdb` can't be
+   bumped alone to chase a wheel anyway — see its pin comment and `backend/duckdb-compat.json`;
+   any version change has to be validated against `@duckdb/node-api` with
+   `test_duckdb_pin.py`'s real Node-reads-Python-write test, and no newer stable pairing
+   exists to validate yet. `vercel.json`'s `buildCommand`/`installCommand` were reverted to
+   the TypeScript producer (criterion (c) un-flipped) until a stable `duckdb` release ships
+   a cp315 wheel — Render is unaffected and keeps running the real Python backend. Re-flipping
+   later needs this sequence again: new `duckdb`/`@duckdb/node-api` pair validated by
+   `test_duckdb_pin.py` → `vercel.json` flipped back → a fresh observation period.
+
 2. **`kernel/`** (schemas, parsing, validation, normalization, relationships, graph):
    removable only once nothing in production still imports it. As of this writing that's
    still everything — the live Studio, the default build path, `app/studio/**`'s pages. Its
