@@ -2,7 +2,13 @@
 name = "stories-backend"
 version = "0.1.0"
 description = "Python backend for Stories (ADR-004): Pydantic schema contract, Kernel load pipeline, LadybugDB-backed build pipeline."
-requires-python = ">=3.12"
+# Pinned to the exact line Render runs (render.yaml PYTHON_VERSION) and the only line verified
+# to have prebuilt `ladybug` wheels in every build environment this project deploys from. An
+# unbounded floor here let `uv sync` resolve to Python 3.15 on Vercel's build image, which has
+# no cp315 wheel for ladybug==0.21.2 and fell back to a from-source build that fails there
+# (`make clean` inside setuptools' build_ext, missing toolchain in that container). See
+# `.python-version` alongside this file, which pins the same line for local/managed-uv use.
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "pydantic>=2.9,<3",
     # YAML 1.2 (like js-yaml 3 behind gray-matter): `yes`/`no`/`on`/`off` stay strings.
