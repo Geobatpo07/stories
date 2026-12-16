@@ -2,20 +2,35 @@
 name = "stories-backend"
 version = "0.1.0"
 description = "Python backend for Stories (ADR-004): Pydantic schema contract, Kernel load pipeline, LadybugDB-backed build pipeline."
-# Pinned to the exact line Render runs (render.yaml PYTHON_VERSION) and the only line verified
-# to have prebuilt `ladybug` wheels in every build environment this project deploys from. An
-# unbounded floor here let `uv sync` resolve to Python 3.15 on Vercel's build image, which has
-# no cp315 wheel for ladybug==0.21.2 and fell back to a from-source build that fails there
-# (`make clean` inside setuptools' build_ext, missing toolchain in that container). See
-# `.python-version` alongside this file, which pins the same line for local/managed-uv use.
-requires-python = ">=3.12,<3.13"
+# Render's buildCommand creates its own venv with `python3 -m venv` BEFORE calling uv (see
+# render.yaml PYTHON_VERSION=3.12.8), so Render always gets 3.12 regardless of this range.
+# Vercel's `uv sync` has no pre-made venv: uv auto-discovers an interpreter, and Vercel's build
+# image ships exactly Python 3.15.2 in uv's managed store with Python downloads disabled
+# ("Python downloads are set to 'never'" — uv cannot fetch any other version there, and a
+# `requires-python` upper bound below 3.15 makes it fail outright with "no interpreter found").
+# So this range must stay wide enough to include whatever Vercel actually ships, AND every
+# dependency must have a wheel for that exact interpreter, or uv falls back to a from-source
+# build that is either far too slow for a build step (duckdb: a ~500-target C++ compile) or
+# outright fails (ladybug's sdist: `make clean` errors in that container).
+#
+# KNOWN GAP AS OF THIS CHANGE: `ladybug` was bumped to 0.23.1 for its cp315 wheel, but
+# `duckdb==1.5.2` below has wheels only up to cp314 — there is no cp315 wheel for it yet, so
+# Vercel's build will still fall back to compiling DuckDB from source (confirmed locally: it
+# starts a genuine ~500-target CMake/Ninja build, not a hang). `duckdb` cannot be bumped
+# unilaterally to pick up a newer wheel — see the pin comment on that dependency below and
+# backend/duckdb-compat.json. This still needs a decision: either validate a newer duckdb/
+# @duckdb-node-api pair that has a cp315 wheel and passes `test_duckdb_pin.py` end to end, or
+# stop running the Python knowledge-build producer on Vercel (vercel.json's
+# `STORIES_BUILD_PRODUCER=python`) and let Render keep being the only place this backend builds.
+requires-python = ">=3.12,<3.16"
 dependencies = [
     "pydantic>=2.9,<3",
     # YAML 1.2 (like js-yaml 3 behind gray-matter): `yes`/`no`/`on`/`off` stay strings.
     "ruamel.yaml>=0.18,<0.19",
-    # LadybugDB (PyPI name is `ladybug`, NOT `ladybugdb` / `real-ladybug`). Pinned to the Phase 0
-    # spike's version; the working graph is rebuilt every run, so only the Python API matters.
-    "ladybug==0.21.2",
+    # LadybugDB (PyPI name is `ladybug`, NOT `ladybugdb` / `real-ladybug`). The working graph is
+    # rebuilt every run, so only the Python API matters — bumped from the Phase 0 spike's
+    # 0.21.2 to 0.23.1 purely to pick up its cp315 wheel (see the requires-python comment above).
+    "ladybug==0.23.1",
     # PINNED TO THE NODE READER, do not bump alone. knowledge.duckdb is written here and read by
     # `@duckdb/node-api` (package.json, pinned 1.5.5-r.1) through ArtifactKnowledgeSourceAdapter.
     # duckdb 2.0.0 wrote a storage format that reader rejected ("database file with version number

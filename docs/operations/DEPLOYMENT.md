@@ -25,9 +25,14 @@ Both commands must run in the same workspace. Generated knowledge is intentional
 committed; the pipeline creates it before Next.js collects and statically renders pages.
 Do not deploy a previous `.next` directory with a newly generated manifest.
 
-`build:knowledge` uses the TypeScript producer unless `STORIES_BUILD_PRODUCER=python` is set;
-`vercel.json` sets it, so production runs the Python producer (Phase 7 cutover; see
-`build/README.md`) and its `installCommand` installs uv and runs `uv sync --frozen` in `backend/`.
+`build:knowledge` uses the TypeScript producer unless `STORIES_BUILD_PRODUCER=python` is set.
+`vercel.json` currently leaves it unset, so production runs the TypeScript producer. It was
+briefly flipped to the Python producer for the Phase 7 cutover (see `build/README.md`) but
+reverted 2026-12-16: Vercel's build image only ships Python 3.15, and `duckdb==1.5.2` (pinned
+to the Node reader, see `backend/duckdb-compat.json`) has no cp315 wheel on any stable release
+— see the dated note under Phase 7 in `docs/adr/ADR-004-full-python-backend-ladybugdb-mcp.md`
+for the full story and the condition for flipping it back. Render is unaffected; it still runs
+the real Python backend on a pinned 3.12 venv.
 
 Vercel's zero-config Next.js detection only runs `pnpm build` — it has no way to know
 `build:knowledge` must run first, and a deploy relying on that default fails with a missing
