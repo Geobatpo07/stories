@@ -43,7 +43,7 @@ def fm(**fields: Any) -> str:
     return "\n".join(lines) + "\n"
 
 
-def base(slug: Any, title: Any=None, **extra: Any) -> dict[str, Any]:
+def base(slug: Any, title: Any = None, **extra: Any) -> dict[str, Any]:
     return dict(
         title=title or f"Title of {slug}",
         slug=slug,

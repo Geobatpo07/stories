@@ -63,7 +63,7 @@ def test_adds_secure_only_in_production_and_before_httponly() -> None:
     )
 
 
-def test_persists_one_session_row_whose_id_token_and_cookie_value_are_the_same_64_hex_string() -> None:  # noqa: E501
+def test_persists_one_session_row_whose_id_token_and_cookie_value_are_the_same_64_hex_string() -> None:  # noqa: E501  # fmt: skip
     h = make_harness()
     response = good(h)
     sessions = h.fakes.rows_of("auth", "auth-sessions")
@@ -99,7 +99,7 @@ def test_creates_an_independent_session_for_every_login() -> None:
 # ---- wiring ------------------------------------------------------------------------------------
 
 
-def test_default_wiring_reads_the_auth_and_knowledge_namespaces_with_the_configured_url_and_key() -> None:  # noqa: E501
+def test_default_wiring_reads_the_auth_and_knowledge_namespaces_with_the_configured_url_and_key() -> None:  # noqa: E501  # fmt: skip
     deps = build_default_dependencies(
         {
             "SUPABASE_URL": "https://project.supabase.test",
@@ -291,7 +291,7 @@ def test_in_production_without_vercel_a_spoofed_x_real_ip_cannot_dodge_the_limit
     assert bad(h, ip="203.0.113.200").status_code == 429
 
 
-def test_on_vercel_with_a_missing_or_blank_x_real_ip_in_production_it_uses_the_shared_bucket() -> None:  # noqa: E501
+def test_on_vercel_with_a_missing_or_blank_x_real_ip_in_production_it_uses_the_shared_bucket() -> None:  # noqa: E501  # fmt: skip
     h = make_harness(environ={"STORIES_ENV": "production"})
     for _ in range(5):
         bad(h, ip=None)

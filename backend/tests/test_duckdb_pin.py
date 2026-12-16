@@ -47,9 +47,14 @@ def test_node_reader_opens_a_python_written_artifact(tmp_path: Path) -> None:
             "node",
             str(REPO_ROOT / "backend" / "tools" / "dump-artifact.mjs"),
             str(tmp_path / "database" / "generated"),
-            "--tables", "knowledge_entity,knowledge_relationship,knowledge_search_related",
+            "--tables",
+            "knowledge_entity,knowledge_relationship,knowledge_search_related",
         ],
-        cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8", check=False,
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
     )
     assert completed.returncode == 0, completed.stderr
     assert '"id":"program:lab"' in completed.stdout

@@ -47,9 +47,7 @@ def _slug(value: str) -> str:
 
 Slug = Annotated[str, AfterValidator(_slug)]
 
-IsoDate = Annotated[
-    str, AfterValidator(_match(_ISO_DATE_RE, "Date must be in YYYY-MM-DD format"))
-]
+IsoDate = Annotated[str, AfterValidator(_match(_ISO_DATE_RE, "Date must be in YYYY-MM-DD format"))]
 
 Tag = NonEmptyStr
 
