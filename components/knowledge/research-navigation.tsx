@@ -15,11 +15,11 @@ export function ResearchNavigation({
 }>) {
   if (!previous && !next && !parent && !descendants.length) return null;
   return (
-    <nav className="research-navigation" aria-label="Research record navigation">
+    <nav className="research-navigation" aria-label="Record navigation">
       <div className="research-navigation-context">
         {parent && (
           <div>
-            <small>Parent research</small>
+            <small>Parent</small>
             <Link href={entityHref(parent)}>{parent.title}</Link>
           </div>
         )}
@@ -79,14 +79,14 @@ export function KnowledgeDiscovery({
         <header className="section-heading">
           <h2>Continue exploring</h2>
         </header>
-        <p className="empty-state">This is currently the edge of the published research record.</p>
+        <p className="empty-state">This is currently the edge of the published record.</p>
       </section>
     );
   return (
     <section className="discovery-section" aria-labelledby="discovery-title">
       <header className="section-heading">
         <h2 id="discovery-title">Continue exploring</h2>
-        <p>Follow the relationships already present in the research record.</p>
+        <p>Follow the relationships already present in the record.</p>
       </header>
       <div className="discovery-grid">
         {populated.map(([title, items]) => (

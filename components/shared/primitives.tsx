@@ -127,7 +127,7 @@ export function EntityMeta({ entity }: Readonly<{ entity: LaboratoryEntity }>) {
 }
 
 export function RelatedContent({
-  title = "Related research",
+  title = "Related work",
   entities,
 }: Readonly<{ title?: string; entities: readonly LaboratoryEntity[] }>) {
   if (!entities.length)

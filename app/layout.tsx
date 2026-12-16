@@ -11,22 +11,22 @@ export async function generateMetadata(): Promise<Metadata> {
   const lab = await getLaboratory();
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: "Geo's Stories — Open Research Laboratory", template: "%s · Geo's Stories" },
+    title: { default: "Geo's Stories — A Laboratory of Ideas", template: "%s · Geo's Stories" },
     description:
-      "A living digital research laboratory where programs become projects, stories, and scientific artifacts.",
+      "A living digital laboratory where ideas become projects, stories, and durable artifacts.",
     alternates: { canonical: "/" },
     generator: `Geo's Stories ${lab.metadata.platformVersion}`,
     openGraph: {
       type: "website",
-      siteName: "Geo's Stories Research Laboratory",
-      title: "Geo's Stories — Digital Research Laboratory",
-      description: "The public memory of an evolving research practice.",
+      siteName: "Geo's Stories — A Laboratory of Ideas",
+      title: "Geo's Stories — A Laboratory of Ideas",
+      description: "The public memory of an evolving practice.",
       url: "/",
     },
     twitter: {
       card: "summary",
-      title: "Geo's Stories — Digital Research Laboratory",
-      description: "The public memory of an evolving research practice.",
+      title: "Geo's Stories — A Laboratory of Ideas",
+      description: "The public memory of an evolving practice.",
     },
     other: {
       "stories:platform-version": lab.metadata.platformVersion,
@@ -57,10 +57,10 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "Geo's Stories — Research Laboratory",
+              name: "Geo's Stories — A Laboratory of Ideas",
               url: siteUrl,
               description:
-                "A living digital research laboratory where programs become projects, stories, and scientific artifacts.",
+                "A living digital laboratory where ideas become projects, stories, and durable artifacts.",
               inLanguage: "en",
             }),
           }}

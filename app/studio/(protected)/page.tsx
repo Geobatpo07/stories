@@ -24,7 +24,7 @@ export default async function StudioPage() {
         <p className="eyebrow">Private workspace</p>
         <h1>Knowledge Authoring Studio</h1>
         <p>
-          Shape research as knowledge objects. Draft privately, validate continuously, and publish
+          Shape ideas as knowledge objects. Draft privately, validate continuously, and publish
           clean MDX when the work is ready.
         </p>
       </header>
@@ -61,7 +61,7 @@ export default async function StudioPage() {
                     <small>
                       {document.kind} · {document.publicationState}
                     </small>
-                    <strong>{String(document.fields.title ?? "Untitled research")}</strong>
+                    <strong>{String(document.fields.title ?? "Untitled entry")}</strong>
                   </span>
                   <time dateTime={document.updatedAt}>
                     {new Date(document.updatedAt).toLocaleString("en", {
@@ -74,9 +74,7 @@ export default async function StudioPage() {
             ))}
           </ol>
         ) : (
-          <p className="empty-state">
-            The workspace is clear. Begin with the research object you need now.
-          </p>
+          <p className="empty-state">The workspace is clear. Begin with the object you need now.</p>
         )}
       </section>
     </main>

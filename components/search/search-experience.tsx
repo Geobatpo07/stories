@@ -129,9 +129,7 @@ export function SearchPalette({ records }: Readonly<{ records: readonly SearchRe
             ))}
           </ul>
           {!results.length && (
-            <p className="search-empty">
-              No research matches this query. Try a broader idea or a tag.
-            </p>
+            <p className="search-empty">No matches this query. Try a broader idea or a tag.</p>
           )}
           <footer>
             <span>
@@ -176,7 +174,7 @@ export function SearchDirectory({ records }: Readonly<{ records: readonly Search
           aria-label="Search the laboratory"
         />
       </div>
-      <div className="search-kind-filter" role="group" aria-label="Filter by research type">
+      <div className="search-kind-filter" role="group" aria-label="Filter by type">
         {["All", "Program", "Project", "Story", "Artifact"].map((value) => (
           <button
             type="button"
@@ -208,7 +206,7 @@ export function SearchDirectory({ records }: Readonly<{ records: readonly Search
       </ul>
       {!results.length && (
         <p className="empty-state">
-          No research matches this query. Try fewer words or browse by collection.
+          No matches this query. Try fewer words or browse by collection.
         </p>
       )}
     </section>

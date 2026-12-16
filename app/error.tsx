@@ -7,8 +7,7 @@ export default function ErrorPage({
       <p className="eyebrow">The record could not open</p>
       <h1>A page in the notebook is temporarily unavailable.</h1>
       <p>
-        The research itself is safe. Try opening this page again, or return to the laboratory
-        overview.
+        The work itself is safe. Try opening this page again, or return to the laboratory overview.
       </p>
       <p className="error-actions">
         <button className="button" type="button" onClick={reset}>

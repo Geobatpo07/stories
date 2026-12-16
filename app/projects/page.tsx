@@ -3,8 +3,8 @@ import { EntityGrid, ProjectCard } from "@/components/knowledge/cards";
 import { Breadcrumb, EmptyState } from "@/components/shared/primitives";
 import { getLaboratory } from "@/lib/presentation";
 export const metadata: Metadata = {
-  title: "Research Projects",
-  description: "Concrete research questions under active investigation.",
+  title: "Projects",
+  description: "Concrete questions under active investigation.",
   alternates: { canonical: "/projects" },
 };
 export default async function ProjectsPage() {
@@ -14,7 +14,7 @@ export default async function ProjectsPage() {
       <Breadcrumb items={[{ label: "Projects" }]} />
       <header className="page-hero">
         <p className="eyebrow">Active inquiry</p>
-        <h1>Research projects</h1>
+        <h1>Projects</h1>
         <p>
           Focused questions that turn broad programs into testable work. Follow each project through
           its hypotheses, experiments, notes, and outputs.
@@ -27,7 +27,7 @@ export default async function ProjectsPage() {
           ))}
         </EntityGrid>
       ) : (
-        <EmptyState>No research projects have been published.</EmptyState>
+        <EmptyState>No projects have been published yet.</EmptyState>
       )}
     </main>
   );

@@ -28,7 +28,7 @@ export function SiteShell({
               S
             </span>
             <span>
-              Geo&apos;s Stories <small>Research Laboratory</small>
+              Geo&apos;s Stories <small>A Laboratory of Ideas</small>
             </span>
           </Link>
           <nav aria-label="Primary navigation">
@@ -55,7 +55,7 @@ export function SiteShell({
       {children}
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <p>Geo&apos;s Stories is the public memory of an evolving research practice.</p>
+          <p>Geo&apos;s Stories is the public memory of an evolving practice.</p>
           <nav aria-label="Footer">
             <ul className="footer-links">
               <li>

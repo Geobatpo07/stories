@@ -75,10 +75,10 @@ describe("Sprint 5 presentation composition", () => {
         descendants: [make("child")],
       }),
     );
-    expect(html).toContain('aria-label="Research record navigation"');
+    expect(html).toContain('aria-label="Record navigation"');
     expect(html).toContain("Previous");
     expect(html).toContain("Next");
-    expect(html).toContain("Parent research");
+    expect(html).toContain("Parent");
     expect(html).toContain("Work within this record");
   });
   it("contains mobile, tablet, reduced-motion, focus, and print safeguards", () => {

@@ -3,8 +3,8 @@ import { EntityGrid, ProgramCard } from "@/components/knowledge/cards";
 import { Breadcrumb, EmptyState } from "@/components/shared/primitives";
 import { getLaboratory } from "@/lib/presentation";
 export const metadata: Metadata = {
-  title: "Research Programs",
-  description: "The major scientific directions pursued by the Geo's Stories Research Laboratory.",
+  title: "Programs",
+  description: "The major directions pursued by Geo's Stories.",
   alternates: { canonical: "/programs" },
 };
 export default async function ProgramsPage() {
@@ -13,11 +13,11 @@ export default async function ProgramsPage() {
     <main id="main-content" className="shell page">
       <Breadcrumb items={[{ label: "Programs" }]} />
       <header className="page-hero">
-        <p className="eyebrow">Research directory</p>
-        <h1>Research programs</h1>
+        <p className="eyebrow">Program directory</p>
+        <h1>Programs</h1>
         <p>
-          Major scientific directions—each gathering questions, investigations, stories, and
-          material outcomes into a coherent body of work.
+          Major directions—each gathering questions, investigations, stories, and material outcomes
+          into a coherent body of work.
         </p>
       </header>
       {lab.programs.length ? (
@@ -27,7 +27,7 @@ export default async function ProgramsPage() {
           ))}
         </EntityGrid>
       ) : (
-        <EmptyState>No research programs have been published.</EmptyState>
+        <EmptyState>No programs have been published yet.</EmptyState>
       )}
     </main>
   );

@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/shared/primitives";
 import { createSearchRecords, getLaboratory } from "@/lib/presentation";
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search research programs, projects, stories, and artifacts.",
+  description: "Search programs, projects, stories, and artifacts.",
   robots: { index: false, follow: true },
 };
 export default async function SearchPage() {
@@ -15,10 +15,7 @@ export default async function SearchPage() {
       <header className="page-hero compact-hero">
         <p className="eyebrow">Knowledge discovery</p>
         <h1>Search the laboratory</h1>
-        <p>
-          Find a research direction, trace a project, return to a story, or locate a scientific
-          artifact.
-        </p>
+        <p>Find a direction, trace a project, return to a story, or locate an artifact.</p>
       </header>
       <SearchDirectory records={records} />
     </main>

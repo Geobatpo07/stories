@@ -18,14 +18,14 @@ export function ReadingHeader({
         <Breadcrumb
           items={[{ label: "Stories", href: "/stories" as Route }, { label: story.title }]}
         />
-        <p className="eyebrow">Research story</p>
+        <p className="eyebrow">Story</p>
         <h1>{story.title}</h1>
         <p className="reading-deck">{story.summary}</p>
         <div className="reading-byline">
           <span>
             {program ? (
               <>
-                Research lead{" "}
+                Lead{" "}
                 <strong>
                   {String(
                     (program as unknown as Record<string, unknown>).leadResearcher ??

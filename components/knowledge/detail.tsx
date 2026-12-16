@@ -34,7 +34,7 @@ export function MetadataPanel({
 }>) {
   return (
     <aside className="metadata-panel" aria-labelledby="metadata-title">
-      <h2 id="metadata-title">Research record</h2>
+      <h2 id="metadata-title">Record</h2>
       <InformationGrid
         items={[
           { label: "Status", value: <Status value={entity.status} /> },
