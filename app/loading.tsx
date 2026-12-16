@@ -6,11 +6,11 @@ export default function Loading() {
       aria-busy="true"
       aria-live="polite"
     >
-      <p className="eyebrow">Opening the research record</p>
+      <p className="eyebrow">Opening the record</p>
       <div className="loading-line loading-title" />
       <div className="loading-line" />
       <div className="loading-line loading-short" />
-      <span className="sr-only">Loading research</span>
+      <span className="sr-only">Loading</span>
     </main>
   );
 }

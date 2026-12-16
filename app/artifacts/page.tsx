@@ -4,8 +4,8 @@ import { Breadcrumb, EmptyState } from "@/components/shared/primitives";
 import { artifactLabel, getLaboratory } from "@/lib/presentation";
 import { groupBy } from "@/lib/utils";
 export const metadata: Metadata = {
-  title: "Research Artifacts",
-  description: "Publications, datasets, software, and presentations produced through research.",
+  title: "Artifacts",
+  description: "Publications, datasets, software, and presentations produced through the work.",
   alternates: { canonical: "/artifacts" },
 };
 export default async function ArtifactsPage() {
@@ -15,11 +15,11 @@ export default async function ArtifactsPage() {
     <main id="main-content" className="shell page">
       <Breadcrumb items={[{ label: "Artifacts" }]} />
       <header className="page-hero">
-        <p className="eyebrow">Research record</p>
-        <h1>Research artifacts</h1>
+        <p className="eyebrow">Record</p>
+        <h1>Artifacts</h1>
         <p>
           The tangible record of inquiry: formal publications, reusable data, working software, and
-          presentations that carry research into the world.
+          presentations that carry ideas into the world.
         </p>
       </header>
       {lab.artifacts.length ? (
@@ -42,7 +42,7 @@ export default async function ArtifactsPage() {
             ),
         )
       ) : (
-        <EmptyState>No research artifacts have been published.</EmptyState>
+        <EmptyState>No artifacts have been published yet.</EmptyState>
       )}
     </main>
   );

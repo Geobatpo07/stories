@@ -124,7 +124,7 @@ export function StudioEditor({
         <ValidationPanel issues={issues} publicationError={publicationError} />
       </section>
       <RendererPreview
-        title={String(document.fields.title ?? "Untitled research")}
+        title={String(document.fields.title ?? "Untitled entry")}
         content={document.content}
       />
     </div>
@@ -314,7 +314,7 @@ export function TagSelector({
       <input
         id={id}
         value={arrayValue(value).join(", ")}
-        placeholder="research, methods, fieldwork"
+        placeholder="topics, methods, themes"
         onChange={(event) => onChange(splitList(event.target.value))}
       />
       <small>Separate tags with commas.</small>
@@ -329,7 +329,7 @@ export function RichTextEditor({
 }: Readonly<{ value: string; onChange(value: string): void }>) {
   return (
     <label className="rich-text-editor">
-      <span>Research narrative</span>
+      <span>Narrative</span>
       <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -349,7 +349,7 @@ export function KnowledgePreview({ title, content }: Readonly<{ title: string; c
       {content.trim() ? (
         <MarkdownDocument content={content} />
       ) : (
-        <p className="empty-state">Your research narrative will appear here as you write.</p>
+        <p className="empty-state">Your narrative will appear here as you write.</p>
       )}
     </article>
   );
@@ -371,7 +371,7 @@ export function MetadataEditor({
   return (
     <section className="metadata-editor">
       <div className="metadata-editor-heading">
-        <h2>Research metadata</h2>
+        <h2>Metadata</h2>
         <p>
           Created <time dateTime={createdAt}>{formatTimestamp(createdAt)}</time>
           <span aria-hidden="true"> · </span>

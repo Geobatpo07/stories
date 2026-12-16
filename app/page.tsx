@@ -30,11 +30,11 @@ export default async function HomePage() {
     <main id="main-content">
       <div className="shell home-hero">
         <div>
-          <p className="eyebrow">Digital Research Laboratory</p>
+          <p className="eyebrow">Digital Laboratory</p>
           <h1>Ideas become evidence.</h1>
           <p className="intro">
-            Geo&apos;s Stories is the public memory of a research practice—following questions as
-            they become projects, narratives, experiments, and durable scientific artifacts.
+            Geo&apos;s Stories is the public memory of an evolving practice—following questions as
+            they become projects, narratives, experiments, and durable artifacts.
           </p>
           <div className="hero-rule">Open notebook · evolving work</div>
         </div>
@@ -48,8 +48,8 @@ export default async function HomePage() {
       </div>
       <div className="shell">
         <ContentSection
-          title="Research programs"
-          intro="Long-running scientific directions that organize the laboratory’s questions and outputs."
+          title="Programs"
+          intro="Long-running directions that organize the laboratory’s questions and outputs."
         >
           {lab.programs.length ? (
             <EntityGrid>
@@ -58,7 +58,7 @@ export default async function HomePage() {
               ))}
             </EntityGrid>
           ) : (
-            <EmptyState>No research programs have been published.</EmptyState>
+            <EmptyState>No programs have been published yet.</EmptyState>
           )}
         </ContentSection>
         <ContentSection
@@ -77,7 +77,7 @@ export default async function HomePage() {
         </ContentSection>
         <ContentSection
           title="Recent stories"
-          intro="Working notes and essays from inside the research process."
+          intro="Working notes and essays from inside the process."
         >
           <div className="story-list">
             {recentStories.map((item) => (
@@ -90,7 +90,7 @@ export default async function HomePage() {
           </p>
         </ContentSection>
         <ContentSection
-          title="Research artifacts"
+          title="Artifacts"
           intro="Tangible outputs: publications, datasets, software, and presentations."
         >
           {recentArtifacts.length ? (

@@ -51,14 +51,14 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
         <Breadcrumb items={[{ label: "Programs", href: "/programs" }, { label: program.title }]} />
         <div className="detail-layout">
           <div>
-            <DetailHeader entity={program} label="Research program" />
+            <DetailHeader entity={program} label="Program" />
             <EntityBody entity={program} />
           </div>
           <MetadataPanel
             entity={program}
             extra={[
               {
-                label: "Research lead",
+                label: "Lead",
                 value: field(program, "leadResearcher") ?? "Not specified",
               },
               { label: "Theme", value: field(program, "theme") ?? "Open inquiry" },
@@ -98,7 +98,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             <EmptyState>No artifacts are attached to this program.</EmptyState>
           )}
         </ContentSection>
-        <ContentSection title="Research statistics">
+        <ContentSection title="Statistics">
           <StatisticsPanel
             items={[
               { label: "Projects", value: projects.length },

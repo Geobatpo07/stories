@@ -7,7 +7,7 @@ export function ProgramCard({ entity }: Readonly<{ entity: LaboratoryEntity }>) 
   return (
     <article className="entity-card program-card">
       <div className="card-top">
-        <span>Research program</span>
+        <span>Program</span>
         <Status value={entity.status} />
       </div>
       <h3>
@@ -24,7 +24,7 @@ export function ProjectCard({ entity }: Readonly<{ entity: LaboratoryEntity }>) 
   return (
     <article className="entity-card project-card">
       <div className="card-top">
-        <span>Research project</span>
+        <span>Project</span>
         <Status value={entity.status} />
       </div>
       <h3>

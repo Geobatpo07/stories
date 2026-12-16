@@ -20,7 +20,7 @@ const markdownComponents: Components = {
     </a>
   ),
   table: ({ children }) => (
-    <div className="table-scroll" role="region" aria-label="Scrollable research table" tabIndex={0}>
+    <div className="table-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
       <table>{children}</table>
     </div>
   ),
@@ -42,7 +42,7 @@ const markdownComponents: Components = {
   },
   img: ({ src, alt, title }) =>
     typeof src === "string" ? (
-      <ZoomableFigure src={src} alt={alt ?? "Research figure"} caption={title ?? undefined} />
+      <ZoomableFigure src={src} alt={alt ?? "Figure"} caption={title ?? undefined} />
     ) : null,
 };
 

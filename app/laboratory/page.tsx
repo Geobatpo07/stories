@@ -17,7 +17,7 @@ import { createTimeline, formatDate, getLaboratory } from "@/lib/presentation";
 export const metadata: Metadata = {
   title: "Laboratory Overview",
   description:
-    "Programs, projects, stories, artifacts, and the evolving timeline of the Geo's Stories Research Laboratory.",
+    "Programs, projects, stories, artifacts, and the evolving timeline of Geo's Stories.",
   alternates: { canonical: "/laboratory" },
 };
 export default async function LaboratoryPage() {
@@ -29,7 +29,7 @@ export default async function LaboratoryPage() {
       <Breadcrumb items={[{ label: "Laboratory" }]} />
       <header className="page-hero">
         <p className="eyebrow">Laboratory overview</p>
-        <h1>The research record</h1>
+        <h1>The laboratory record</h1>
         <p>
           A single view of the questions being pursued, the stories being written, and the artifacts
           accumulating over time.
@@ -47,8 +47,8 @@ export default async function LaboratoryPage() {
         ]}
       />
       <ContentSection
-        title="Research timeline"
-        intro="A chronological record of new directions, working notes, and research milestones."
+        title="Timeline"
+        intro="A chronological record of new directions, working notes, and milestones."
       >
         <ResearchTimeline entries={timeline} />
       </ContentSection>

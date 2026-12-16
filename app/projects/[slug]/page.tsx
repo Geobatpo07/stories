@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div>
             <DetailHeader
               entity={project}
-              label="Research project"
+              label="Project"
               parent={program ? { title: program.title, href: entityHref(program) } : undefined}
             />
             <EntityBody entity={project} />

@@ -3,8 +3,8 @@ import { StoryDirectory } from "@/components/search/story-directory";
 import { Breadcrumb } from "@/components/shared/primitives";
 import { field, formatDate, getLaboratory, readingMinutes, tagsOf } from "@/lib/presentation";
 export const metadata: Metadata = {
-  title: "Research Stories",
-  description: "Notes and essays documenting research as it develops.",
+  title: "Stories",
+  description: "Notes and essays documenting ideas as they develop.",
   alternates: { canonical: "/stories" },
 };
 export default async function StoriesPage() {
@@ -27,7 +27,7 @@ export default async function StoriesPage() {
       <Breadcrumb items={[{ label: "Stories" }]} />
       <header className="page-hero">
         <p className="eyebrow">Laboratory notebook</p>
-        <h1>Research stories</h1>
+        <h1>Stories</h1>
         <p>
           Notes from the path between an open question and a durable result. Read chronologically or
           follow a program, project, year, or recurring idea.

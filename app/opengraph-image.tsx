@@ -52,7 +52,7 @@ export default function OpengraphImage() {
           fontFamily: "Arial, sans-serif",
         }}
       >
-        Research Laboratory
+        A Laboratory of Ideas
       </div>
     </div>,
     size,
