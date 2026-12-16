@@ -122,3 +122,13 @@ print preview. Confirm canonical URLs use the production origin.
 
 Rollback by redeploying the previous complete build output. Never copy only the database
 or only the manifest between releases.
+
+## Remote MCP over OAuth
+
+The Studio MCP tools are served at `<render-url>/mcp` and protected by OAuth 2.1 (design and
+variables: `backend/mcp_server/README.md`, "Remote access"). To enable it on Render, set
+`MCP_PUBLIC_URL`, `MCP_OAUTH_CLIENT_ID`, `MCP_OAUTH_CLIENT_SECRET` and `MCP_OAUTH_SIGNING_KEY`, then
+add a custom connector in claude.ai / Claude Desktop with the URL `<MCP_PUBLIC_URL>/mcp` and the
+client id and secret under advanced settings. The sign-in page and discovery documents live at the
+root of the same host. When the connection works, delete `MCP_REMOTE_TOKEN` (the legacy `x-token`
+fallback). The free Render instance sleeps: the first connection after a pause is slow.
