@@ -1,0 +1,36 @@
+---
+title: "How reliable are natural-language answers over a semantic model?"
+slug: "reliability-of-natural-language-answers-over-semantic-models"
+description: "How often do AI assistants answer business questions correctly over a semantic model, and how much does the design of the model change the result?"
+date: "2026-12-16"
+status: "draft"
+tags: ["artificial-intelligence", "business-intelligence", "evaluation", "power-bi", "semantic-model"]
+programSlug: "ai-in-business-intelligence"
+---
+
+## Question
+
+When a user asks a business question in natural language, how reliable is the answer produced over a semantic model, and which modelling choices change that reliability?
+
+## Why it matters
+
+An answer that is wrong but plausible can feed a decision without anyone noticing. Before opening natural-language querying to business users, its error rate and its failure modes need to be known.
+
+## Proposed protocol
+
+1. Build a small star-schema model on public or synthetic data.
+2. Write a fixed set of questions with verified reference answers, from simple totals to time comparisons and ambiguous wording.
+3. Create two versions of the model: a raw one, and a documented one (explicit names, descriptions, synonyms, predefined measures).
+4. Ask the same questions several times on each version.
+5. Compare the results with the reference answers.
+
+## Measures
+
+- Share of correct answers.
+- Consistency across repeated runs.
+- Type of error: wrong measure, wrong filter, wrong time period, invented field.
+- Whether the assistant signals ambiguity or answers anyway.
+
+## Out of scope for now
+
+Access control and row-level security, which belong to the governance question of the program.
