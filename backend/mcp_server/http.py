@@ -14,9 +14,11 @@ Both are optional, but `create_app()` mounts nothing unless at least one is conf
 """
 
 import hmac
+from urllib.parse import urlparse
 
 from fastapi import FastAPI
 from mcp.server.auth.routes import build_resource_metadata_url
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import AnyHttpUrl
 from starlette.applications import Starlette
 from starlette.responses import PlainTextResponse
@@ -92,7 +94,9 @@ def build_http_app(
     result under a path (e.g. `/mcp`) on the main FastAPI app; `streamable_http_path="/"` avoids
     doubling that path (otherwise this would answer on `/mcp/mcp`)."""
     server = build_server(deps)
-    mcp_app = server.streamable_http_app(streamable_http_path="/")
+    mcp_app = server.streamable_http_app(
+        streamable_http_path="/", transport_security=_transport_security(resource_url)
+    )
     metadata_url = (
         str(build_resource_metadata_url(AnyHttpUrl(resource_url))) if resource_url else None
     )
@@ -100,6 +104,25 @@ def build_http_app(
         RequireAccess, token=token, provider=provider, resource_metadata_url=metadata_url
     )
     return mcp_app
+
+
+def _transport_security(resource_url: str | None) -> TransportSecuritySettings:
+    """Left unconfigured, the SDK defaults to a loopback-only Host/Origin allowlist (it only skips
+    that when told the bind host is non-local, which this process never is: Render/Cloudflare
+    terminate TLS in front of it, so the SDK only ever sees `host="127.0.0.1"`). Every real request
+    then gets refused with 421 "Invalid Host header" right at `/mcp`, even though discovery and the
+    OAuth sign-in page work fine — neither of those goes through this transport. Pin the allowlist
+    explicitly to the one public host this service is actually reachable at instead."""
+    if resource_url is None:
+        # No OAuth configured: the legacy x-token is the only gate, and nothing here says which
+        # host to pin to. Disable the check rather than guess; RequireAccess still gates access.
+        return TransportSecuritySettings(enable_dns_rebinding_protection=False)
+    host = urlparse(resource_url).netloc
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[host],
+        allowed_origins=[f"https://{host}"],
+    )
 
 
 class _BareMountEndpoint:
