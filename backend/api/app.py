@@ -30,6 +30,7 @@ from authoring.definitions import list_authoring_definitions
 from authoring.renderer import MDXRenderer, js_trim
 from authoring.repository import KnowledgeObjectRepository
 from authoring.workflow import AuthoringWorkflow
+from mcp_server.oauth import OAuthConfig, StudioOAuthProvider
 from runtime.clock import epoch_millis, parse_instant
 
 from .bodies import (
@@ -147,12 +148,23 @@ def create_app(dependencies: AppDependencies | None = None) -> FastAPI:
     # started, and every request fails with "Task group is not initialized. Make sure to use
     # run()."). FastAPI only runs lifespans it is given at construction time, so this app's own
     # lifespan explicitly enters the mounted MCP app's, when there is one.
-    mcp_token = deps.environ.get("MCP_REMOTE_TOKEN") or ""
+    mcp_token = deps.environ.get("MCP_REMOTE_TOKEN") or None
+    oauth_config = OAuthConfig.from_environ(deps.environ)  # raises when half-configured or weak
+    oauth_provider = (
+        StudioOAuthProvider(oauth_config, deps.auth_persistence, credentials)
+        if oauth_config
+        else None
+    )
     mcp_app = None
-    if mcp_token:
+    if mcp_token or oauth_provider:
         from mcp_server.http import build_http_app
 
-        mcp_app = build_http_app(deps, mcp_token)
+        mcp_app = build_http_app(
+            deps,
+            mcp_token,
+            oauth_provider,
+            oauth_config.resource_url if oauth_config else None,
+        )
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -298,5 +310,26 @@ def create_app(dependencies: AppDependencies | None = None) -> FastAPI:
         from mcp_server.http import attach_mcp
 
         attach_mcp(app, mcp_app)
+        if oauth_config and oauth_provider:
+            from mcp_server.oauth_pages import oauth_routes
+
+            def oauth_throttled(request: Request) -> bool:
+                key = client_key(request)
+                return key is not None and rate_limited(key)
+
+            def oauth_clear_throttle(request: Request) -> None:
+                key = client_key(request)
+                if key is not None:
+                    attempts.pop(key, None)
+
+            app.router.routes.extend(
+                oauth_routes(
+                    oauth_config,
+                    oauth_provider,
+                    auth.verify_credentials,
+                    oauth_throttled,
+                    oauth_clear_throttle,
+                )
+            )
 
     return app

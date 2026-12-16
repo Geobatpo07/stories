@@ -1,20 +1,23 @@
-"""Mounts the Studio MCP tools over Streamable HTTP, protected by a single shared secret.
+"""Mounts the Studio MCP tools over Streamable HTTP, behind OAuth and/or a shared secret.
 
 `mcp_server` was designed for stdio only (README.md: "whoever can launch this process is the
 administrator" — no session, token, or authorization layer). Exposing it over the network turns
-that trust boundary into a URL anyone can reach, including anonymous publication to GitHub. This
-module restores an equivalent boundary with the simplest mechanism already used elsewhere in this
-codebase (`REVALIDATE_SECRET`): one fixed token, checked before any MCP message is processed.
-Not a full OAuth authorization server — there is exactly one administrator, so a client
-registration/consent flow would authenticate no one this token doesn't already trust.
+that trust boundary into a URL anyone can reach, including anonymous publication to GitHub. Every
+request is therefore checked before any MCP message is processed, by either:
 
-`MCP_REMOTE_TOKEN` is read once, by the caller (`api/app.py`), and this module never runs without
-it: `create_app()` only mounts this at all when the variable is set.
+* an OAuth access token (`Authorization: Bearer`, see `oauth.py`): the way claude.ai and Claude
+  Desktop connect, enabled by `MCP_PUBLIC_URL` and its siblings;
+* the legacy fixed token in `x-token` (`MCP_REMOTE_TOKEN`), kept only until the OAuth connection
+  is validated in production, then removed.
+
+Both are optional, but `create_app()` mounts nothing unless at least one is configured.
 """
 
 import hmac
 
 from fastapi import FastAPI
+from mcp.server.auth.routes import build_resource_metadata_url
+from pydantic import AnyHttpUrl
 from starlette.applications import Starlette
 from starlette.responses import PlainTextResponse
 from starlette.routing import Route
@@ -22,48 +25,80 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from api.deps import AppDependencies
 
+from .oauth import StudioOAuthProvider
 from .server import build_server
 
 TOKEN_HEADER = b"x-token"
 
 
-class RequireToken:
-    """ASGI middleware: refuses any HTTP request whose `x-token` header does not match
-    `token`, in constant time. Lifespan messages (the MCP session manager's startup/shutdown)
-    pass straight through untouched.
+class RequireAccess:
+    """ASGI middleware: refuses any HTTP request that carries neither a valid OAuth access token
+    nor (when configured) the legacy `x-token`. Lifespan messages (the MCP session manager's
+    startup/shutdown) pass straight through untouched.
 
-    Named `x-token`, not something more descriptive like `x-mcp-token`: claude.ai's custom
-    connector UI only sends request header names Anthropic has pre-approved (its docs list
-    authorization, x-api-key, and x-auth-token as examples of the approved set, "and more" —
-    a custom name outside that set is rejected at save time). `x-token` was observed as one of
-    the offered names in that UI; a more specific name would need a support request to get
-    approved first."""
+    The legacy header is named `x-token`, not something more descriptive like `x-mcp-token`:
+    claude.ai's custom connector UI only sends request header names Anthropic has pre-approved
+    (its docs list authorization, x-api-key, and x-auth-token as examples of the approved set,
+    "and more" — a custom name outside that set is rejected at save time)."""
 
-    def __init__(self, app: ASGIApp, token: str) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        token: str | None = None,
+        provider: StudioOAuthProvider | None = None,
+        resource_metadata_url: str | None = None,
+    ) -> None:
         self._app = app
         self._token = token
+        self._provider = provider
+        self._challenge = (
+            f'Bearer resource_metadata="{resource_metadata_url}"' if resource_metadata_url else None
+        )
+
+    async def _allowed(self, headers: dict[bytes, bytes]) -> bool:
+        if self._token is not None:
+            supplied = headers.get(TOKEN_HEADER, b"").decode("latin-1")
+            if hmac.compare_digest(supplied, self._token):
+                return True
+        if self._provider is not None:
+            authorization = headers.get(b"authorization", b"").decode("latin-1")
+            if authorization[:7].lower() == "bearer ":
+                return await self._provider.load_access_token(authorization[7:]) is not None
+        return False
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await self._app(scope, receive, send)
             return
-        headers = dict(scope["headers"])
-        supplied = headers.get(TOKEN_HEADER, b"").decode("latin-1")
-        if not hmac.compare_digest(supplied, self._token):
-            response = PlainTextResponse("Unauthorized", status_code=401)
+        if not await self._allowed(dict(scope["headers"])):
+            response = PlainTextResponse(
+                "Unauthorized",
+                status_code=401,
+                headers={"WWW-Authenticate": self._challenge} if self._challenge else None,
+            )
             await response(scope, receive, send)
             return
         await self._app(scope, receive, send)
 
 
-def build_http_app(deps: AppDependencies, token: str) -> Starlette:
+def build_http_app(
+    deps: AppDependencies,
+    token: str | None = None,
+    provider: StudioOAuthProvider | None = None,
+    resource_url: str | None = None,
+) -> Starlette:
     """The Studio MCP tools (`build_server`, the same ones the stdio server exposes — no second
-    implementation) over Streamable HTTP at the app root, gated by `token`. Mount the result under
-    a path (e.g. `/mcp`) on the main FastAPI app; `streamable_http_path="/"` avoids doubling that
-    path (otherwise this would answer on `/mcp/mcp`)."""
+    implementation) over Streamable HTTP at the app root, gated by `RequireAccess`. Mount the
+    result under a path (e.g. `/mcp`) on the main FastAPI app; `streamable_http_path="/"` avoids
+    doubling that path (otherwise this would answer on `/mcp/mcp`)."""
     server = build_server(deps)
     mcp_app = server.streamable_http_app(streamable_http_path="/")
-    mcp_app.add_middleware(RequireToken, token=token)
+    metadata_url = (
+        str(build_resource_metadata_url(AnyHttpUrl(resource_url))) if resource_url else None
+    )
+    mcp_app.add_middleware(
+        RequireAccess, token=token, provider=provider, resource_metadata_url=metadata_url
+    )
     return mcp_app
 
 
@@ -80,7 +115,7 @@ class _BareMountEndpoint:
     registered as an exact-path `Route` alongside the `Mount`, so the bare path gets Match.FULL
     immediately and the redirect logic never runs; it forwards straight into `mcp_app` with the
     path rewritten to `/` (the one route `mcp_app` actually has), so both spellings behave
-    identically, headers, middleware (`RequireToken` included) and streaming responses alike."""
+    identically, headers, middleware (`RequireAccess` included) and streaming responses alike."""
 
     def __init__(self, mcp_app: ASGIApp) -> None:
         self._mcp_app = mcp_app
