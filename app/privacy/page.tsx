@@ -55,12 +55,15 @@ export default function PrivacyPage() {
         <h3>3. Studio access (publisher only)</h3>
         <ul>
           <li>
-            Data: administrator email, password (stored salted and hashed), session token, IP
-            address used to limit login attempts.
+            Data: administrator email, password (stored salted and hashed), session token, MCP
+            connection tokens (stored hashed), IP address used to limit login attempts.
           </li>
           <li>Purpose: authenticate the publisher and protect the editing interface.</li>
           <li>Legal basis: legitimate interest (security).</li>
-          <li>Retention: the length of the session; sessions are deleted on logout or expiry.</li>
+          <li>
+            Retention: the length of the session (sessions are deleted on logout or expiry); MCP
+            connection tokens, 30 days at most.
+          </li>
           <li>
             Recipients: Supabase (session storage; data hosted in the European Union, West EU /
             Ireland region), Render, Resend (sending the password-reset email, United States).
